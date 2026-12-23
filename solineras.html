@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solineras · Gestión de recarga eléctrica | Kevyn Pérez Hernández</title>
+<meta name="description" content="De la lectura de energía a la conciliación con Odoo 19. Un piloto de gestión de estaciones de recarga con Django, Modbus TCP y React.">
+<meta property="og:image" content="https://kevynperez-dev.github.io/assets/solineras.png">
+<link rel="icon" href="assets/solineras.svg">
+<link rel="stylesheet" href="style.css?v=sol1">
+</head>
+<body class="case solar-page">
+<header><div class="wrap bar">
+<a class="logo" href="./"><img width="34" height="34" src="assets/sol.svg" alt="">kevyn<span>.dev</span></a>
+<a href="./#proyectos">← Proyectos</a>
+</div></header>
+<main class="wrap">
+
+<section class="intro">
+<small>Desarrollo de software · Código privado · Piloto de laboratorio</small>
+<h1><img src="assets/solineras.svg" alt="">Solineras</h1>
+<h2>De la <em>recarga</em> a la conciliación</h2>
+<p>¿Cómo se comprueba que lo cobrado corresponde a la energía que recibió el vehículo? En Solineras conecté las lecturas de los cargadores con la sesión de cada cliente y su orden de venta en Odoo.</p>
+</section>
+<section class="gallery" aria-label="Pantalla de clientes">
+<figure>
+<a id="screen" href="assets/solineras.png" target="_blank" rel="noopener" aria-label="Ampliar pantalla de clientes"><img src="assets/solineras.png" alt="Dos sesiones de carga al 75 % y 33 % de sus metas de energía" width="1450" height="850"></a>
+<figcaption>Interfaz real con datos simulados · <a href="assets/solineras.png" target="_blank" rel="noopener">Ampliar imagen ↗</a></figcaption>
+</figure>
+<p>En la primera plaza se han entregado 18 de los 24 kWh solicitados. El 75 % corresponde a la energía entregada respecto a la meta de la sesión. Si la potencia se mantiene en 12 kW, los 6 kWh restantes tardarán unos 30 minutos.</p>
+</section>
+<section class="bio block">
+<h2>Una sesión de <em>principio a fin</em></h2>
+<div>
+<h3>01 · Autorización</h3>
+<p>Para una recarga por contrato, el operador comprueba el vehículo, el cupo disponible y la tarifa. Si Odoo deja de responder, la estación solo puede usar autorizaciones locales vigentes cuando la política del sitio lo permite. Esas sesiones se revisan al recuperar la conexión.</p>
+<h3>02 · Medición y seguimiento</h3>
+<p>Un proceso independiente consulta los cargadores Victron EVCS NS por Modbus TCP. La consola permite al operador supervisar las plazas e iniciar o detener una sesión autorizada. La pantalla de clientes muestra el consumo, el importe y el tiempo estimado hasta la meta.</p>
+<h3>03 · Energía y tarifas</h3>
+<p>El piloto simula aportes de paneles solares, baterías y red eléctrica. El sistema contrasta el desglose por fuente con la energía entregada. Si faltan mediciones necesarias para calcular la tarifa, deja la sesión pendiente de revisión.</p>
+<h3>04 · Conciliación con Odoo 19</h3>
+<p>Solineras prepara la ficha de consumo y envía un borrador a Odoo POS. El cobro se realiza en Odoo y el terminal bancario. El sistema comprueba la referencia, la orden y el importe antes de dar el pago por conciliado.</p>
+</div>
+</section>
+<section class="bio block">
+<h2>Decisiones de <em>ingeniería</em></h2>
+<div>
+<h3>Separar la medición de la interfaz</h3>
+<p>Implementé la API con Django REST Framework y separé la lectura de los equipos de las peticiones web. La consola de operación usa JavaScript y la pantalla de clientes está hecha con React y TypeScript.</p>
+<h3>Reintentar sin duplicar una venta</h3>
+<p>Si Odoo recibe una orden y se pierde la respuesta, el sistema conserva el envío pendiente y reutiliza el mismo identificador al reintentar. Finanzas puede revisar anticipos, reembolsos y diferencias al cerrar el turno.</p>
+<h3>Qué se ha validado</h3>
+<p>En laboratorio pasaron 293 pruebas del backend con SQLite, incluidas pruebas de tarifas vencidas, pérdida de conexión y reintentos. La validación de las mediciones con equipos físicos y la aceptación en la estación siguen pendientes.</p>
+</div>
+</section>
+</main>
+<footer class="wrap"><a href="./#solineras">← Ver proyectos</a><a href="./#contacto">Hablemos ↗</a></footer>
+</body></html>

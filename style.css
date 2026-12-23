@@ -152,10 +152,7 @@ figcaption{font-size:14px;text-align:center;color:var(--muted);margin-top:14px}
 .case .bio h2{max-width:9em}
 .case .bio p:first-child{margin-top:0}
 @media(min-width:931px){
-.grid[data-filter="all"]{grid-template-columns:repeat(6,1fr)}
-.grid[data-filter="all"] .card{grid-column:span 2}
-.grid[data-filter="all"] .card:nth-child(-n+2){grid-column:span 3}
-.grid[data-filter="public"]{grid-template-columns:repeat(2,1fr)}
+.grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:930px){
 .feature{grid-template-columns:1fr;gap:26px;padding:6%}
@@ -169,3 +166,14 @@ figcaption{font-size:14px;text-align:center;color:var(--muted);margin-top:14px}
 .intro{padding:42px 0 22px}
 figcaption{font-size:12px}
 }
+
+.solar{background:radial-gradient(ellipse at 83% 45%,#694237,transparent 56%),#241b26}
+.solar:hover{border-color:var(--accent)}
+.solar h3 img{width:.97em;margin:0}
+.solar h3{font-size:clamp(30px,4.1vw,62px)}
+.solar small,.solar .stack,.case.solar-page small,.case.solar-page em,.solar-page figcaption a{color:var(--accent)}
+.solar .btn{background:var(--accent);color:#211320}
+.solar:hover .btn{background:#ffd2ad}
+.case.solar-page{background:linear-gradient(#30202a,transparent 850px),var(--ink)}
+.solar-page h1{font-size:clamp(42px,7vw,96px)}
+.solar-page .bio p:first-child{margin-top:0}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Solineras</title>
+  <rect width="64" height="64" rx="15" fill="#333132"/>
+  <path d="M10 37a17 17 0 0 1 17-17m-17 17h10M27 11v3M8 17l3 3" fill="none" stroke="#F47640" stroke-width="4" stroke-linecap="round"/>
+  <path d="M34 24v7m12-7v7m-17 1h22v6a11 11 0 0 1-22 0v-6Zm11 17v5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
