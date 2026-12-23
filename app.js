@@ -1,7 +1,4 @@
 const projects = [
-  ['Arka','Un punto de venta para pequeños negocios cubanos que permite cobrar sin internet.', 'Tauri · React · Rust · SQLite',
-  'Una tienda necesita seguir vendiendo aunque se caiga la red. Diseñé Arka para registrar ventas, compras, movimientos de caja e inventario en una base SQLite local.',
-  'La aplicación genera asientos de partida doble y permite sincronizar los equipos con resolución de conflictos. También admite el intercambio mediante archivos cifrados para negocios sin conexión estable.', 'arka-releases/releases'],
   ['Nexo · Capital humano','Sistema de recursos humanos en desarrollo. Desde la apertura de una plaza hasta la incorporación y formación de la persona seleccionada.', 'Next.js · TypeScript · Django REST Framework · PostgreSQL',
   'Estoy desarrollando Nexo para que el equipo de recursos humanos pueda reconstruir cómo se cubrió cada plaza. El expediente reúne los documentos, las evaluaciones y la decisión del comité. Si hay una reclamación, se puede consultar el historial de la candidatura.',
   'Conecté la interfaz de Next.js con una API en Django. Para evitar que dos personas sobrescriban los cambios de la otra, el sistema comprueba la versión del registro antes de guardarlo. El piloto funciona con datos de prueba.'],
@@ -24,7 +21,7 @@ const grid = $('.grid')
 projects.forEach(([name,summary,tech,problem,solution,url,open],index)=>{
   const card = document.createElement('button')
   card.className='card'
-  const panel = [0,4,1,2,3,5][index]
+  const panel = [4,1,2,3,5][index]
   const art = `<span class="art" style="background-position:${panel%2*100}% ${Math.floor(panel/2)*50}%"></span>`
   const label = open ? 'Público' : 'Privado'
   card.innerHTML=art+`<span class="info"><small>${label}</small><span class="name">${name} <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></span>${summary}</span>`
@@ -39,6 +36,8 @@ projects.forEach(([name,summary,tech,problem,solution,url,open],index)=>{
 const filters = document.querySelectorAll('.filters button')
 filters.forEach((button,i)=>button.onclick=()=>{
   filters.forEach(b=>b.setAttribute('aria-pressed',b===button))
+  grid.dataset.filter=['all','public','private'][i]
+  $('#arka').hidden=i===1
   projects.forEach((p,n)=>grid.children[n].hidden=i!==0 && !!p[6] !== (i===1))
 })
 $('.close').onclick=()=>modal.close()

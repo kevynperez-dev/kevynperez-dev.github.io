@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arka · ERP para mipymes cubanas | Kevyn Pérez Hernández</title>
+<meta name="description" content="Cómo diseñé Arka, un ERP de escritorio que conecta producción, inventario y contabilidad entre sucursales, incluso sin internet.">
+<meta property="og:image" content="https://kevynperez-dev.github.io/assets/executive.png">
+<link rel="icon" href="assets/arka.svg">
+<link rel="stylesheet" href="style.css?v=arka3">
+</head>
+<body class="case">
+<header><div class="wrap bar">
+<a class="logo" href="./"><img width="34" height="34" src="assets/sol.svg" alt="">kevyn<span>.dev</span></a>
+<a href="./#proyectos">← Proyectos</a>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<small>Proyecto propio · Creador y desarrollador</small>
+<h1><img src="assets/arka.svg" alt="">Arka</h1>
+<h2>Gestión empresarial <em>sin conexión</em></h2>
+<p>Creé Arka para que las mipymes cubanas puedan gestionar producción, inventario, nóminas y finanzas desde una sola aplicación de escritorio. Cada sucursal puede trabajar sin internet y sincronizar sus operaciones después.</p>
+<a href="https://github.com/kevynperez-dev/arka-releases/releases" class="btn primary">Ver versiones públicas ↗</a>
+</section>
+<section class="gallery" aria-label="Capturas de Arka">
+<div class="views" role="group" aria-label="Seleccionar vista">
+<button aria-pressed="true" data-view="executive">Panel ejecutivo</button>
+<button aria-pressed="false" data-view="dashboard">Operación</button>
+<button aria-pressed="false" data-view="accounting">Contabilidad</button>
+</div>
+<figure>
+<a id="screen" href="assets/executive.png" target="_blank" rel="noopener" aria-label="Abrir captura a tamaño completo en otra pestaña"><img src="assets/executive.png" alt="Panel ejecutivo" width="1380" height="802"></a>
+<figcaption>Interfaz de Arka 1.6.2 con datos de demostración · <a id="zoom" href="assets/executive.png" target="_blank" rel="noopener">Ampliar imagen ↗</a></figcaption>
+</figure>
+<p aria-live="polite" id="explanation">El panel reúne las cuentas por cobrar según su vencimiento, las comisiones pendientes, las cotizaciones y las órdenes de producción. Así se puede distinguir cuánto se ha vendido de cuánto queda por cobrar.</p>
+</section>
+<section class="bio block">
+<h2>De la producción al <em>balance</em></h2>
+<div>
+<p>Imagina una panadería que vende a crédito a un restaurante. Así se refleja el pedido en Arka.</p>
+<h3>01 · Producción e inventario</h3>
+<p>La receta indica cuánta harina necesita cada lote. La orden de producción registra el consumo de materias primas y la entrada del producto terminado. Las fichas de costo permiten revisar cuánto cuesta producirlo.</p>
+<h3>02 · Crédito y tesorería</h3>
+<p>Cuando se entrega el pedido a crédito, Arka registra una cuenta por cobrar. La venta queda reconocida sin aumentar el efectivo en caja. El equipo puede consultar el saldo pendiente y registrar el cobro cuando llegue.</p>
+<h3>03 · Contabilidad de partida doble</h3>
+<p>La venta genera un débito en cuentas por cobrar y un crédito en ingresos. Otro asiento registra el costo de la mercancía vendida y reduce el inventario. Ambos movimientos se pueden rastrear desde el diario contable.</p>
+</div>
+</section>
+<section class="bio block">
+<h2>Decisiones de <em>ingeniería</em></h2>
+<div>
+<h3>Datos locales y varias sucursales</h3>
+<p>Construí la interfaz con React y TypeScript. Tauri y Rust conectan la aplicación de escritorio con SQLite. Separé el registro local de la sincronización para que la disponibilidad de la red no condicione la jornada.</p>
+<h3>Dos formas de sincronizar</h3>
+<p>Implementé sincronización cifrada con Cloudflare Workers y D1, con resolución de conflictos entre equipos. Las sucursales sin conectividad estable también pueden intercambiar archivos cifrados.</p>
+<h3>Controles y pruebas</h3>
+<p>Los permisos por rol delimitan qué puede hacer cada usuario. Uso Vitest para comprobar reglas de negocio, Playwright para probar recorridos de la interfaz y GitHub Actions para validar migraciones de SQLite.</p>
+<h3>Contexto cubano</h3>
+<p>Arka permite gestionar varias monedas, conciliar movimientos bancarios y llevar nóminas, retenciones y activos fijos. El módulo fiscal incluye reportes para la ONAT y los estados financieros usan el nomenclador cubano de cuentas.</p>
+</div>
+</section>
+</main>
+<footer class="wrap"><a href="./#proyectos">← Ver proyectos</a><a href="./#contacto">Hablemos ↗</a></footer>
+<script>
+const notes = {
+  executive: document.querySelector('#explanation').textContent,
+  dashboard: 'La vista operativa muestra ventas por hora, saldos de caja por moneda, alertas de inventario y operaciones pendientes de sincronización.',
+  accounting: 'Desde el resumen contable se accede al libro diario, al mayor y a los estados financieros. El diario de operaciones permite consultar el origen de cada asiento.'
+}
+const views = document.querySelectorAll('.views button')
+for(const button of views) button.onclick=()=>{
+  const id=button.dataset.view
+  const src='assets/'+id+'.png'
+  for(const view of views) view.setAttribute('aria-pressed',view===button)
+  const image=document.querySelector('#screen img')
+  image.src=src
+  image.alt=button.textContent
+  image.height={executive:802,dashboard:1135,accounting:685}[id]
+  document.querySelector('#screen').href=document.querySelector('#zoom').href=src
+  document.querySelector('#explanation').textContent=notes[id]
+}
+</script>
+</body></html>
