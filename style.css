@@ -27,7 +27,7 @@ nav a:first-child:after{content:'';position:absolute;bottom:-8px;height:2px;left
 .menu{display:none}
 .hero{position:relative;isolation:isolate;background:#09051a;display:flex;min-height:clamp(550px,45.51vw,880px)}
 .hero:before,.hero:after{content:'';position:absolute;inset:0;z-index:-1}
-.hero:before{background:url(assets/habana.webp) center/cover}
+.hero:before{background:url(assets/malecon.webp) center/cover}
 .hero:after{background:linear-gradient(transparent 82%,var(--ink)),linear-gradient(90deg,#09051a44 35%,transparent 55%)}
 .hero .wrap{padding:52px 0 66px}
 .status{display:flex;align-items:center;gap:11px;font-size:15px;color:#dedce9}
@@ -53,7 +53,7 @@ b{font-size:.72em;vertical-align:10%;margin-right:7px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 24px}
 .card{display:block;text-align:left;align-self:start}
 [hidden]{display:none}
-.art{display:block;aspect-ratio:701/374;background:url(assets/proyectos.webp) no-repeat;background-size:200% 300%;border-radius:15px;transition:.3s}
+.art{display:block;aspect-ratio:701/374;background:url(assets/obras.webp) no-repeat;background-size:200% 300%;border-radius:15px;transition:.3s}
 .card:hover .art{transform:translateY(-5px)}
 .info{display:block;padding-top:15px;font-size:16px}
 .name,h3{font-size:25px;font-weight:500;color:var(--cream);letter-spacing:-.025em}
